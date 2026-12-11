@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import { isPublicProduction, productionBase } from "@/lib/seo";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
 
@@ -9,31 +10,6 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const productionBase = (() => {
-  if (!siteUrl) return undefined;
-
-  let url: URL;
-  try {
-    url = new URL(siteUrl);
-  } catch {
-    throw new Error("NEXT_PUBLIC_SITE_URL must be a valid HTTPS origin.");
-  }
-
-  if (
-    url.protocol !== "https:" ||
-    url.username ||
-    url.password ||
-    url.pathname !== "/" ||
-    url.search ||
-    url.hash
-  ) {
-    throw new Error("NEXT_PUBLIC_SITE_URL must be a valid HTTPS origin.");
-  }
-
-  return url;
-})();
-
 const pageTitle = "Septic Services in Darlington, SC | CS Septic & Services";
 const pageDescription =
   "CS Septic & Services helps South Carolina homeowners with septic repairs, new systems, drain fields, aerobic systems, pumps, and lift stations. Contact the Darlington-based team to discuss your needs.";
@@ -42,12 +18,12 @@ export const metadata: Metadata = {
   ...(productionBase
     ? {
         metadataBase: productionBase,
-        alternates: { canonical: "/" },
+        alternates: { canonical: productionBase.origin },
       }
     : {}),
   title: pageTitle,
   description: pageDescription,
-  robots: { index: false, follow: false },
+  robots: { index: isPublicProduction, follow: isPublicProduction },
   openGraph: {
     title: pageTitle,
     description: pageDescription,

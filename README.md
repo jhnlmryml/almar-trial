@@ -20,11 +20,13 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Trial SEO settings
+## SEO and indexing
 
-The trial intentionally sends `noindex, nofollow` through both page metadata and the `X-Robots-Tag` response header. Keep this setting until the site owner approves public indexing.
+Vercel production builds are indexable. Set `NEXT_PUBLIC_SITE_URL` to the preferred production HTTPS origin in the Vercel Production environment. If it is unset, the build uses Vercel's `VERCEL_PROJECT_PRODUCTION_URL`; the build rejects a missing or invalid production origin. This origin supplies the canonical URL, absolute social-image URLs, and sitemap URL. Enable Vercel system environment variables if using the automatic fallback.
 
-Set `NEXT_PUBLIC_SITE_URL` to the verified production HTTPS origin at build time to enable the canonical URL and absolute social-image URLs. The value must be an origin only, such as `https://www.example.com`; the build rejects invalid values. LocalBusiness structured data includes only the confirmed Darlington locality and ZIP code, with no placeholder phone number, street address, reviews, or unconfirmed service boundaries.
+Development and Preview deployments emit `noindex, nofollow`, block crawling in `robots.txt`, and do not list URLs in the sitemap. Production `robots.txt` allows crawling and lists only the homepage. `/admin/` and `/private/` receive an `X-Robots-Tag: noindex, nofollow` header; add the same explicit policy to any additional private route when it is introduced.
+
+LocalBusiness structured data includes only the confirmed Darlington locality and ZIP code, with no placeholder phone number, street address, reviews, or unconfirmed service boundaries.
 
 ## Learn More
 
