@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Trial SEO settings
+
+The trial intentionally sends `noindex, nofollow` through both page metadata and the `X-Robots-Tag` response header. Keep this setting until the site owner approves public indexing.
+
+Set `NEXT_PUBLIC_SITE_URL` to the verified production HTTPS origin at build time to enable the canonical URL and absolute social-image URLs. The value must be an origin only, such as `https://www.example.com`; the build rejects invalid values. LocalBusiness structured data includes only the confirmed Darlington locality and ZIP code, with no placeholder phone number, street address, reviews, or unconfirmed service boundaries.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
